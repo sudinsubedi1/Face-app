@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FaceScope — Expression Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+  <script defer src="face.js"></script>
+</head>
+<body>
+
+  <!-- Background grid -->
+  <div class="grid-bg"></div>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">
+      <span class="logo-icon">◈</span>
+      <span class="logo-text">FaceScope</span>
+    </div>
+    <div class="status-pill" id="statusPill">
+      <span class="dot"></span>
+      <span id="statusText">Initialising…</span>
+    </div>
+  </header>
+
+  <!-- Main layout -->
+  <main>
+
+    <!-- Camera Column -->
+    <section class="camera-col">
+      <div class="camera-frame">
+        <div class="corner tl"></div>
+        <div class="corner tr"></div>
+        <div class="corner bl"></div>
+        <div class="corner br"></div>
+
+        <video id="video" autoplay muted playsinline></video>
+        <canvas id="overlay"></canvas>
+
+        <!-- Scanline effect -->
+        <div class="scanline"></div>
+      </div>
+
+      <div class="camera-meta">
+        <span id="fpsCounter">FPS: —</span>
+        <span id="faceCount">Faces: 0</span>
+        <span id="ageGender">Age/Gender: —</span>
+      </div>
+    </section>
+
+    <!-- Data Column -->
+    <section class="data-col">
+
+      <!-- Dominant emotion -->
+      <div class="dominant-card">
+        <p class="card-label">DOMINANT EMOTION</p>
+        <div class="dominant-display">
+          <span class="dominant-emoji" id="dominantEmoji">—</span>
+          <span class="dominant-label" id="dominantLabel">Waiting…</span>
+        </div>
+        <div class="dominant-confidence" id="dominantConf">0%</div>
+      </div>
+
+      <!-- Emotion bars -->
+      <div class="bars-card">
+        <p class="card-label">EXPRESSION BREAKDOWN</p>
+        <div class="bars" id="barsContainer">
+          <!-- filled by JS -->
+        </div>
+      </div>
+
+      <!-- History log -->
+      <div class="log-card">
+        <p class="card-label">EMOTION LOG</p>
+        <ul class="log-list" id="logList">
+          <li class="log-placeholder">No data yet…</li>
+        </ul>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Loader overlay -->
+  <div class="loader-overlay" id="loaderOverlay">
+    <div class="loader-box">
+      <div class="loader-ring"></div>
+      <p class="loader-text" id="loaderText">Loading AI Models…</p>
+      <div class="loader-bar-wrap"><div class="loader-bar" id="loaderBar"></div></div>
+    </div>
+  </div>
+
+</body>
+</html>
